@@ -1,6 +1,6 @@
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
-import Stats from '@/components/Stats';
+import Work from '@/components/Work';
 import Services from '@/components/Services';
 import WhyArturo from '@/components/WhyArturo';
 import BlogTeaser from '@/components/BlogTeaser';
@@ -8,12 +8,14 @@ import Footer from '@/components/Footer';
 
 export default function Home() {
   return (
-    <div className="min-h-screen">
+    <div className="studio">
       <Header />
-      <Hero />
-      <Services />
-      <Stats />
-      <WhyArturo />
+      <main className="wrap">
+        <Hero />
+        <Work />
+        <WhyArturo />
+        <Services />
+      </main>
       <BlogTeaser />
       <Footer />
     </div>

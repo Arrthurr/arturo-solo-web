@@ -1,126 +1,59 @@
 'use client';
 
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { Menu, X } from 'lucide-react';
-import Logo from './Logo';
-import { usePrefersReducedMotion } from '@/lib/motion';
+import { useState, useRef } from 'react';
 
-const MOBILE_MENU_ID = 'mobile-nav-menu';
+const links = (
+  <>
+    <Link href="/#work">Work</Link>
+    <Link href="/#team">About</Link>
+    <Link href="/#process">How it works</Link>
+    <Link href="/#services">Pricing</Link>
+  </>
+);
 
 export default function Header() {
-  const pathname = usePathname();
-  const isHomePage = pathname === '/';
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const reduced = usePrefersReducedMotion();
-
-  const getNavLink = (href: string) => {
-    if (isHomePage) {
-      return href;
-    }
-    return `/${href.replace(/^\//, '')}`;
-  };
-
-  const closeMobile = () => setMobileOpen(false);
-
+  const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
   return (
-    <motion.div
-      initial={reduced ? false : { y: -20, opacity: 0 }}
-      animate={reduced ? undefined : { y: 0, opacity: 1 }}
-      transition={{ duration: 0.5 }}
-      className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md"
-    >
-      <div className="container mx-auto">
-        <div className="max-w-6xl mx-auto flex items-center justify-between py-6 px-4">
-          <Link href="/" onClick={closeMobile}>
-            <Logo />
+    <div className="studio" id="top">
+      <div className="wrap">
+        <header
+          onKeyDown={(event) => {
+            if (event.key === 'Escape' && open) {
+              setOpen(false);
+              toggle.current?.focus();
+            }
+          }}
+        >
+          <Link className="name" href="/">
+            Arturo Solo
           </Link>
-
-          <nav className="hidden md:flex items-center gap-12 text-sm" aria-label="Main navigation">
-            <NavLink href={getNavLink('#services')}>Services</NavLink>
-            <NavLink href="/workshop">Workshop</NavLink>
-            <NavLink href={getNavLink('#team')}>About</NavLink>
-            <NavLink href="/blog">Blog</NavLink>
-            <Link href="/contact" className="btn-primary">Talk through the workflow</Link>
-          </nav>
-
+          <nav aria-label="Main navigation">{links}</nav>
+          <Link className="get-in-touch" href="/contact">
+            Get in touch<span aria-hidden="true">　↗</span>
+          </Link>
           <button
-            type="button"
-            className="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors"
-            aria-expanded={mobileOpen}
-            aria-controls={MOBILE_MENU_ID}
-            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-            onClick={() => setMobileOpen((open) => !open)}
+            className="menu"
+            ref={toggle}
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            aria-controls="mobile-nav-menu"
+            onClick={() => setOpen(!open)}
           >
-            {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            {open ? 'Close' : 'Menu'}
           </button>
-        </div>
-      </div>
-
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.nav
-            id={MOBILE_MENU_ID}
-            initial={reduced ? false : { opacity: 0, height: 0 }}
-            animate={reduced ? undefined : { opacity: 1, height: 'auto' }}
-            exit={reduced ? undefined : { opacity: 0, height: 0 }}
-            className="md:hidden border-t border-gray-200 bg-white"
+          <nav
+            id="mobile-nav-menu"
             aria-label="Mobile navigation"
+            className={open ? 'mobile-nav open' : 'mobile-nav'}
+            onClick={() => setOpen(false)}
           >
-            <div className="container mx-auto px-4 py-6 flex flex-col gap-4">
-              <MobileLink href={getNavLink('#services')} onClick={closeMobile}>Services</MobileLink>
-              <MobileLink href="/workshop" onClick={closeMobile}>Workshop</MobileLink>
-              <MobileLink href={getNavLink('#team')} onClick={closeMobile}>About</MobileLink>
-              <MobileLink href="/blog" onClick={closeMobile}>Blog</MobileLink>
-              <MobileLink href="/contact" onClick={closeMobile}>Contact</MobileLink>
-            </div>
-          </motion.nav>
-        )}
-      </AnimatePresence>
-    </motion.div>
-  );
-}
-
-function NavLink({ href, children }: { href: string; children: React.ReactNode }) {
-  const isHashLink = href.startsWith('#') || href.includes('#');
-  const Component = isHashLink ? 'a' : Link;
-  const props = isHashLink ? { href } : { href };
-
-  return (
-    <Component
-      {...props}
-      className="hover:text-gray-500 transition-colors relative"
-    >
-      {children}
-    </Component>
-  );
-}
-
-function MobileLink({
-  href,
-  onClick,
-  children,
-}: {
-  href: string;
-  onClick: () => void;
-  children: React.ReactNode;
-}) {
-  const isHashLink = href.startsWith('#') || href.includes('#');
-  const className = 'text-lg font-medium py-2 hover:text-gray-600 transition-colors';
-
-  if (isHashLink) {
-    return (
-      <a href={href} className={className} onClick={onClick}>
-        {children}
-      </a>
-    );
-  }
-
-  return (
-    <Link href={href} className={className} onClick={onClick}>
-      {children}
-    </Link>
+            {links}
+            <Link href="/contact">Contact</Link>
+          </nav>
+        </header>
+      </div>
+    </div>
   );
 }

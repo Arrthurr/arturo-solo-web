@@ -1,9 +1,9 @@
 {
   "name": "Arturo Solo LLC",
   "short_name": "Arturo Solo",
-  "description": "A $3,500, seven-business-day Workflow Assessment that ends in a decision.",
+  "description": "Custom business software for small businesses and nonprofits.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FFFFFF",
-  "theme_color": "#000000"
+  "background_color": "#faf9f5",
+  "theme_color": "#244bea"
 }

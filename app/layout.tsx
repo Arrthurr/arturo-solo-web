@@ -1,21 +1,17 @@
 import type { Metadata } from 'next';
 import ScrollToTop from '@/components/ScrollToTop';
 import './globals.css';
+import './studio.css';
+
+const title = 'Arturo Solo | Custom business software';
+const description = 'I’m Arthur. I build custom software for small businesses and nonprofits so your team can answer everyday questions as part of doing the work.';
 
 export const metadata: Metadata = {
   title: {
-    default: 'Arturo Solo LLC — Workflow Assessment',
+    default: title,
     template: '%s | Arturo Solo LLC',
   },
-  description:
-    'Bring one stuck workflow. $3,500. Seven business days. A decision-ready Implementation Brief for small organizations where leaders wear many hats.',
-  keywords: [
-    'workflow assessment',
-    'process automation',
-    'small business operations',
-    'Implementation Brief',
-    'Arturo Solo',
-  ],
+  description,
   authors: [{ name: 'Arthur Turnbull', url: 'https://arturosolo.com' }],
   creator: 'Arturo Solo LLC',
   publisher: 'Arturo Solo LLC',
@@ -29,15 +25,13 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: 'https://arturosolo.com',
     siteName: 'Arturo Solo LLC',
-    title: 'Arturo Solo LLC — Workflow Assessment',
-    description:
-      'Bring one stuck workflow. $3,500. Seven business days. A decision-ready Implementation Brief for small organizations where leaders wear many hats.',
+    title,
+    description,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Arturo Solo LLC — Workflow Assessment',
-    description:
-      'Bring one stuck workflow. $3,500. Seven business days. A decision-ready Implementation Brief for small organizations where leaders wear many hats.',
+    title,
+    description,
   },
   robots: {
     index: true,

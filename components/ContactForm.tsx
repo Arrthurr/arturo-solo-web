@@ -15,7 +15,7 @@ function SubmitButton() {
   const { pending } = useFormStatus();
   return (
     <button type="submit" disabled={pending} className="btn-primary w-full">
-      {pending ? 'Sending...' : 'Send the workflow'}{' '}
+      {pending ? 'Sending...' : 'Send my message'}{' '}
       <ArrowRight className="inline ml-2" />
     </button>
   );
@@ -83,12 +83,13 @@ export default function ContactForm() {
 
       <Field
         id="message"
-        label="Where does the workflow break down?"
+        label="What happened? (optional)"
         error={state.errors?.message}
       >
         <textarea
           id="message"
           name="message"
+          placeholder="A customer asked if we could deliver by Friday. I had to…"
           rows={4}
           className={inputClass(state.errors?.message)}
         />

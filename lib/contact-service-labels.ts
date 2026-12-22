@@ -3,11 +3,11 @@ import type { ContactFormData } from '@/lib/validation/contact';
 export const visitorServiceOptions = [
   {
     value: 'ai-jumpstart' as const,
-    label: 'Workflow Assessment — $3,500 · seven business days · one workflow',
+    label: 'Application design',
   },
   {
     value: 'not-sure' as const,
-    label: 'Not sure — start with the stuck workflow',
+    label: 'I’m not sure yet',
   },
 ];
 

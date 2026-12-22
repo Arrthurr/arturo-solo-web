@@ -1,44 +1,28 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
-export const metadata: Metadata = {
-  title: 'Message sent',
-  description: 'Thanks for reaching out. Arthur will reply personally.',
+export const metadata = {
+  title: 'Thanks for getting in touch',
+  robots: { index: false },
 };
 
-export default function SuccessPage() {
+export default function Success() {
   return (
-    <div className="min-h-screen">
+    <div className="studio">
       <Header />
-
-      <main className="pt-32">
-        <section className="section-padding">
-          <div className="container mx-auto max-w-2xl text-center">
-            <p className="text-sm uppercase tracking-widest text-gray-500 mb-6">
-              Message received
+      <main className="wrap">
+        <div className="hero">
+          <div>
+            <h1>Thanks for getting in touch.</h1>
+            <p>
+              I’ve got your message. I’ll reply personally within one business
+              day.
             </p>
-            <h1 className="heading-lg mb-8">
-              Thanks — I&apos;ll read this personally.
-            </h1>
-            <p className="text-xl text-gray-600 mb-8 font-display">
-              Most replies go out within one business day. If your bottleneck is urgent, email{' '}
-              <a href="mailto:start@arturosolo.com" className="text-black underline hover:no-underline">
-                start@arturosolo.com
-              </a>{' '}
-              directly.
-            </p>
-            <p className="text-gray-500 mb-12 font-display">
-              While you wait, think of one recent case: what started the work, who touched it, which record or tool mattered, and where it broke down. That helps me validate the workflow and suggest the right next step—not assume a build before the evidence supports one.
-            </p>
-            <Link href="/" className="btn-primary">
-              Back to homepage
-            </Link>
+            <Link href="/">← Back to the homepage</Link>
           </div>
-        </section>
+        </div>
       </main>
-
       <Footer />
     </div>
   );
