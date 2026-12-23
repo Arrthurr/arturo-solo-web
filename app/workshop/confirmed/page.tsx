@@ -1,54 +1,36 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import WorkshopConfirmation from '@/components/WorkshopConfirmation';
-import { readCheckoutConfig } from '@/lib/checkout/config';
-import {
-  buildWorkshopConfirmation,
-  paidWorkshopFromStripe,
-} from '@/lib/checkout/workshop-confirmation';
-import { createStripeClient, retrieveCheckoutSession } from '@/lib/checkout/stripe';
 
 export const metadata: Metadata = {
   title: 'Workshop confirmation',
-  description: 'You are in for Decide Before You Build. Optional alumni Assessment is $1,200.',
+  description: 'You are in for Decide Before You Build.',
 };
 
-export default async function WorkshopConfirmedPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ session_id?: string }>;
-}) {
-  const sessionId = (await searchParams).session_id ?? null;
-  const config = readCheckoutConfig();
-  let paidWorkshop = null;
-
-  if (sessionId && config.secretKey) {
-    try {
-      const session = await retrieveCheckoutSession(createStripeClient(config.secretKey), sessionId);
-      paidWorkshop = paidWorkshopFromStripe({
-        id: session.id,
-        payment_status: session.payment_status,
-        created: session.created,
-        metadata: session.metadata,
-      });
-    } catch (error) {
-      console.error('Workshop confirmation retrieve error:', error);
-    }
-  }
-
-  const state = buildWorkshopConfirmation({
-    sessionId,
-    paidWorkshop,
-    config,
-    now: new Date(),
-  });
-
+export default function WorkshopConfirmedPage() {
   return (
     <div className="min-h-screen">
       <Header />
       <main className="pt-32">
-        <WorkshopConfirmation state={state} />
+        <section className="section-padding">
+          <div className="container mx-auto max-w-2xl">
+            <p className="text-sm uppercase tracking-widest text-gray-500 mb-6">
+              You&apos;re in
+            </p>
+            <h1 className="heading-lg mb-8">See you at the workshop.</h1>
+            <p className="text-xl text-gray-600 mb-8 font-display">
+              I&apos;ll send the virtual join details to the email you used at checkout. Bring one
+              broken case. We will score it on the Six Paths.
+            </p>
+            <p className="mb-8 text-sm text-gray-600">
+              Questions about your purchase? Email start@arturosolo.com with your receipt.
+            </p>
+            <Link href="/" className="btn-primary">
+              Back to homepage
+            </Link>
+          </div>
+        </section>
       </main>
       <Footer />
     </div>
