@@ -4,8 +4,8 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
 export const metadata: Metadata = {
-  title: 'Workshop confirmation',
-  description: 'You are in for Decide Before You Build.',
+  title: 'Thank you for joining the workshop',
+  description: 'Thank you for joining Decide Before You Build. The workshop has ended.',
 };
 
 export default function WorkshopConfirmedPage() {
@@ -16,12 +16,11 @@ export default function WorkshopConfirmedPage() {
         <section className="section-padding">
           <div className="container mx-auto max-w-2xl">
             <p className="text-sm uppercase tracking-widest text-gray-500 mb-6">
-              You&apos;re in
+              Decide Before You Build
             </p>
-            <h1 className="heading-lg mb-8">See you at the workshop.</h1>
+            <h1 className="heading-lg mb-8">Thank you for joining the workshop.</h1>
             <p className="text-xl text-gray-600 mb-8 font-display">
-              I&apos;ll send the virtual join details to the email you used at checkout. Bring one
-              broken case. We will score it on the Six Paths.
+              The workshop has ended. I hope the Six Paths helped you decide what to do next.
             </p>
             <p className="mb-8 text-sm text-gray-600">
               Questions about your purchase? Email start@arturosolo.com with your receipt.
