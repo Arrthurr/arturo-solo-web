@@ -28,7 +28,7 @@ Nav is Services (`#services`), About (`#team`), and Blog, plus a contact CTA. Co
 
 - `/` homepage
 - `/workshop` retired. Redirects to `/`
-- `/workshop/confirmed` and `/workshop/alumni-thanks` thank-you pages kept for past buyers. Nothing links to them and they sell nothing
+- `/workshop/confirmed` thank-you page kept for past workshop buyers. Nothing links to it and it sells nothing
 - `/contact` lead form (public $3,500 Assessment start)
 - `/success` post-submit confirmation
 - `/blog` published index, or "Posts coming soon" when empty
