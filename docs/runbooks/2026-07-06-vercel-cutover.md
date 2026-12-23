@@ -80,9 +80,36 @@ Run against a Vercel **preview** URL before any DNS change, or after a large pos
 
 ## Supabase provisioning
 
-Apply `supabase/migrations/20250217075930_solitary_shadow.sql` to **both** Supabase projects (preview + production).
+Both Supabase projects must have every file in `supabase/migrations/` applied. As of 2026-12-23 both have all three recorded:
 
-Verify:
+| Migration | Effect |
+|-----------|--------|
+| `20250217075930_solitary_shadow.sql` | Creates `contact_leads` and `posts`, with RLS |
+| `20261026010100_revoke_posts_writes.sql` | Removes `anon` and `authenticated` write grants on `posts` |
+| `20261223190000_workaround_review.sql` | Accepts `free-conversation` and `workaround-review` leads |
+
+### Applying a new migration
+
+Use the Supabase CLI (v3, after `supabase login`), dev first:
+
+| Project | Ref |
+|---------|-----|
+| Dev / preview | `lhafjwyzvyyuzwwmvxxa` |
+| Production | `vgniokbvarupkqmstkel` |
+
+```bash
+supabase migration list --remote=<ref>      # local and remote versions should match, except new files
+supabase db push --remote=<ref> --dry-run   # should list only the new files
+supabase db push --remote=<ref>
+```
+
+Always pass `--remote=<ref>`. Without it, CLI v3 targets a local database.
+
+Apply a migration to production before deploying code that depends on it. A form option the database does not accept loses the lead.
+
+Do not apply migrations through the dashboard SQL Editor or the Supabase MCP. The SQL Editor records nothing, and the MCP records its own version number, so the history stops matching the repo and `db push` refuses to run. If that happens, compare the live schema with the files before using `supabase migration repair`. It changes only the history, never the schema.
+
+### Verify
 
 - Anon SELECT on `contact_leads` returns permission denied
 - Server-side insert via service role succeeds
