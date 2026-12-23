@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { visitorServiceOptions } from '@/lib/contact-service-labels';
 import { serviceLabels } from '@/lib/email/notify-lead';
 import { contactSchema, formatContactErrors } from '@/lib/validation/contact';
 
@@ -42,17 +41,14 @@ describe('contactSchema', () => {
 });
 
 describe('lead notification labels', () => {
-  it('identifies application design inquiries in notifications', () => {
-    const formLabel = visitorServiceOptions.find((option) => option.value === 'ai-jumpstart')?.label;
-    expect(formLabel).toBe(
-      'Application design',
-    );
-    expect(serviceLabels['ai-jumpstart']).toBe(formLabel);
-  });
-
-  it('uses the same not-sure copy the visitor selected on the form', () => {
-    const formLabel = visitorServiceOptions.find((option) => option.value === 'not-sure')?.label;
-    expect(formLabel).toBe('I’m not sure yet');
-    expect(serviceLabels['not-sure']).toBe(formLabel);
+  it.each([
+    ['free-conversation', 'Free conversation'],
+    ['workaround-review', 'Workaround Review · $500'],
+    ['ai-jumpstart', 'Application design'],
+    ['not-sure', 'I’m not sure yet'],
+  ])('keeps %s distinct in storage and notifications', (service, label) => {
+    const value = contactSchema.shape.service.parse(service);
+    expect(value).toBe(service);
+    expect(serviceLabels[value]).toBe(label);
   });
 });

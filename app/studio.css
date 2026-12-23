@@ -166,6 +166,7 @@
   }
   .actions {
     justify-content: flex-start;
+    flex-wrap: wrap;
     gap: 2.5cqw;
     font-size: 15px;
     font-weight: 650;
@@ -405,6 +406,15 @@
   }
   .steps p {
     margin-top: 5px;
+  }
+  .steps .review-copy {
+    margin-top: 1em;
+  }
+  #services .entry-options {
+    margin-top: 24px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
   }
   .steps b {
     font-size: 1.23em;

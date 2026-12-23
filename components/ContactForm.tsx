@@ -7,7 +7,7 @@ import {
   submitContact,
   type ContactActionState,
 } from '@/app/actions/submit-contact';
-import { visitorServiceOptions } from '@/lib/contact-service-labels';
+import { serviceLabels, visitorServices } from '@/lib/contact-service-labels';
 
 const initialState: ContactActionState = { status: 'idle' };
 
@@ -21,15 +21,52 @@ function SubmitButton() {
   );
 }
 
-export default function ContactForm() {
+export default function ContactForm({
+  initialService,
+}: {
+  initialService: (typeof visitorServices)[number];
+}) {
   const [state, formAction] = useActionState(submitContact, initialState);
 
   return (
     <form action={formAction} className="space-y-6">
       <div className="hidden" aria-hidden="true">
         <label htmlFor="website">Website</label>
-        <input type="text" id="website" name="website" tabIndex={-1} autoComplete="off" />
+        <input
+          type="text"
+          id="website"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+        />
       </div>
+
+      <fieldset className="space-y-2">
+        <legend className="text-sm font-medium">
+          How would you like to start?
+        </legend>
+        {visitorServices.map((service) => (
+          <label
+            key={service}
+            className="flex items-center gap-3 cursor-pointer rounded-lg border border-gray-300 p-3 text-base font-semibold has-[:checked]:border-[#244bea] has-[:checked]:bg-[#e4eaff]"
+          >
+            <input
+              type="radio"
+              name="service"
+              value={service}
+              required
+              defaultChecked={service === initialService}
+              className="size-4 accent-[#244bea]"
+            />
+            {serviceLabels[service]}
+          </label>
+        ))}
+        <div className="text-sm text-gray-700">
+          For a review, I’ll confirm it’s a good fit before I send a Stripe
+          invoice. Payment confirms your booking. Sending this form is free.
+        </div>
+        {state.errors?.service && <p role="alert">{state.errors.service}</p>}
+      </fieldset>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <Field id="name" label="Full Name*" error={state.errors?.name}>
@@ -53,33 +90,15 @@ export default function ContactForm() {
         </Field>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        <Field id="company" label="Company Name*" error={state.errors?.company}>
-          <input
-            id="company"
-            name="company"
-            type="text"
-            required
-            className={inputClass(state.errors?.company)}
-          />
-        </Field>
-        <Field id="service" label="What are you interested in?*" error={state.errors?.service}>
-          <select
-            id="service"
-            name="service"
-            required
-            defaultValue=""
-            className={inputClass(state.errors?.service)}
-          >
-            <option value="" disabled>Select an option</option>
-            {visitorServiceOptions.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
-        </Field>
-      </div>
+      <Field id="company" label="Company Name*" error={state.errors?.company}>
+        <input
+          id="company"
+          name="company"
+          type="text"
+          required
+          className={inputClass(state.errors?.company)}
+        />
+      </Field>
 
       <Field
         id="message"
@@ -125,7 +144,10 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-medium text-gray-700 mb-2">
+      <label
+        htmlFor={id}
+        className="block text-sm font-medium text-gray-700 mb-2"
+      >
         {label}
       </label>
       {children}

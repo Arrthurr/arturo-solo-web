@@ -19,7 +19,7 @@ export default function Hero() {
         </p>
         <div className="actions">
           <Link className="cta" href="/contact">
-            Talk to Arthur　↗
+            Start a free conversation ↗
           </Link>
           <a href="#work">See the work ↓</a>
         </div>

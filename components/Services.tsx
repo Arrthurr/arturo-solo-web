@@ -5,7 +5,7 @@ export default function Services() {
       <section className="split" id="process">
         <div>
           <div className="tag">How it works</div>
-          <h2>Show me the last time you had to ask around.</h2>
+          <h2>Show me the last time it happened.</h2>
         </div>
         <div className="steps">
           <div>
@@ -16,15 +16,24 @@ export default function Services() {
               Walk me through what you checked and who you called. If I think
               you can solve it with a tool you already have, I’ll tell you.
             </p>
+            <p className="review-copy">
+              If you need something to show whoever approves the budget, book a
+              Workaround Review. In 90 minutes with the person who does the job,
+              I’ll map the workaround and what you’ve already tried. Within
+              three business days you’ll get a written recommendation: a simpler
+              fix, a tool to buy or configure, or a build worth designing, with
+              a price range if it is.
+            </p>
           </div>
           <div>
             <b>
               <em>02</em>What would make that easier?
             </b>
             <p>
-              We’ll figure out where the answer first becomes clear and how to
-              capture it right then. I’ll sketch the screens and give you a
-              price before you decide whether to build.
+              If a custom application makes sense, we’ll figure out where the
+              answer first becomes clear and how to capture it right then. I’ll
+              sketch the screens and give you a price before you decide whether
+              to build.
             </p>
           </div>
           <div>
@@ -54,13 +63,23 @@ export default function Services() {
           <div className="tag">Pricing</div>
           <h2>What should you budget?</h2>
           <p>
-            Our first conversation is free. You can bring me a problem even if
-            you have no idea what the software should look like.
+            Start with a free conversation, or a <strong>$500</strong>{' '}
+            Workaround Review if you want a written recommendation. The review
+            fee counts toward design if you book it within 30 days. If we decide
+            to work together, application design costs <strong>$3,500</strong>.
           </p>
+          <div className="actions entry-options">
+            <Link className="cta" href="/contact">
+              Start a free conversation ↗
+            </Link>
+            <Link href="/contact?service=workaround-review">
+              Request a Workaround Review · $500 ↗
+            </Link>
+          </div>
         </div>
         <div className="steps">
           <div>
-            <b>$3,500 for the design</b>
+            <b>What you get with design</b>
             <p>
               You’ll get sketches of the screens, a plan for how the software
               will work and a quote to build it. You can stop there.
@@ -87,7 +106,7 @@ export default function Services() {
       <section id="contact">
         <h2>What do you wish you could answer on the spot?</h2>
         <Link href="/contact" className="cta">
-          Talk to Arthur　↗
+          Start a free conversation ↗
         </Link>
       </section>
     </>

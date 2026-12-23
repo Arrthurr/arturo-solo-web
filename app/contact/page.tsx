@@ -8,7 +8,11 @@ export const metadata = {
     'Tell me what someone asked and what it took to give them an answer. I’ll reply personally within one business day.',
 };
 
-export default function Contact() {
+export default async function Contact({ searchParams }: PageProps<'/contact'>) {
+  const service =
+    (await searchParams).service === 'workaround-review'
+      ? 'workaround-review'
+      : 'free-conversation';
   return (
     <div className="studio">
       <Header />
@@ -26,7 +30,7 @@ export default function Contact() {
               <a href="mailto:start@arturosolo.com">start@arturosolo.com</a>
             </p>
           </div>
-          <ContactForm />
+          <ContactForm key={service} initialService={service} />
         </div>
       </main>
       <Footer />
