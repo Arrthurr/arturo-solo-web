@@ -2,34 +2,32 @@
 
 ## Project shape
 
-This is a Next.js 16 (App Router), React 19 marketing site for Arturo Solo LLC. Positioning is a founder-led workflow and systems studio. Visitors start through the contact form. The $97 workshop is retired and the site has no online checkout. Implementation after a decision is a new conversation, not a second product.
+This is a Next.js 16 (App Router), React 19 marketing site for Arturo Solo LLC. Arthur Turnbull builds custom software for small businesses and nonprofits. Visitors start through the contact form with a free conversation or a $500 Workaround Review. The site has no online checkout.
 
 Read version-matched Next.js guidance in `node_modules/next/dist/docs/` before changing framework behavior. Request APIs and page `params`/`searchParams` are async. Lint uses the ESLint CLI with `eslint.config.mjs`; typecheck generates route types before running TypeScript.
 
-Product strategy lives in `STRATEGY.md`. When July 2026 plans, playbooks, or the cutover runbook disagree with `STRATEGY.md` or this file, follow the live files. Those older docs still describe a two-SKU site, an AI Jumpstart name, a Process section, and a Vite/Netlify cutover that already happened.
+Product strategy lives in `STRATEGY.md`. When July 2026 plans, playbooks, or the cutover runbook disagree with `STRATEGY.md` or this file, follow the live files. Those older docs still describe the retired Workflow Assessment, an AI Jumpstart name, and a Vite/Netlify cutover that already happened.
 
 ## Homepage
 
 ```tsx
 <Header />
-<Hero />        {/* contact CTA */}
-<Services />    {/* Workflow Assessment only. No Sprint/Build/Partner cards. */}
-<Stats />       {/* teaching-proof client stories: what the filter decided */}
+<Hero />        {/* free conversation CTA, link to #work */}
+<Work />        {/* id="work": CampusAccess and Joy for Books stories with sample-data demos */}
 <WhyArturo />   {/* solo-founder block, id="team" */}
+<Services />    {/* id="process" how it works, id="services" pricing, id="contact" closing CTA */}
 <BlogTeaser />  {/* hidden when zero published posts */}
 <Footer />
 ```
 
-There is no Process section and no public Custom AI Build card. Do not add either back.
-
-Nav is Services (`#services`), About (`#team`), and Blog, plus a contact CTA. Contact lives at `/contact` with a warmer, lower-friction tone than the homepage.
+Nav is Work (`#work`), About (`#team`), How it works (`#process`), and Pricing (`#services`), plus a contact CTA. Blog is linked from the footer. Contact lives at `/contact` with a warmer, lower-friction tone than the homepage.
 
 ## Routes
 
 - `/` homepage
 - `/workshop` retired. Redirects to `/`
 - `/workshop/confirmed` thank-you page kept for past workshop buyers. Nothing links to it and it sells nothing
-- `/contact` lead form (public $3,500 Assessment start)
+- `/contact` lead form. Defaults to the free conversation; `?service=workaround-review` preselects the review
 - `/success` post-submit confirmation
 - `/blog` published index, or "Posts coming soon" when empty
 - `/blog/[slug]` published post
@@ -39,11 +37,11 @@ Nav is Services (`#services`), About (`#team`), and Blog, plus a contact CTA. Co
 ## Important files
 
 - `app/page.tsx` homepage composition
-- `components/Hero.tsx`, `Services.tsx`, `Stats.tsx`, `WhyArturo.tsx` section copy and Framer Motion wrappers
-- `docs/asllc-story-arcs.md` owner-approved Stats facts. Copy may be polished. Facts should not drift.
+- `components/Hero.tsx`, `Work.tsx`, `WhyArturo.tsx`, `Services.tsx` section copy. `Demos.tsx` holds the interactive demos
+- `docs/asllc-story-arcs.md` owner-approved client facts behind `Work`. Copy may be polished. Facts should not drift.
 - `components/ContactForm.tsx` and `app/contact/page.tsx` visitor-facing contact UX
 - `app/actions/submit-contact.ts` server-mediated Supabase insert, honeypot, rate limit, Resend notification
-- `lib/contact-service-labels.ts` visitor labels vs legacy `custom-ai-build`
+- `lib/contact-service-labels.ts` the two services visitors can choose, plus labels for legacy values
 - `lib/supabase/admin.ts` `server-only` service-role client. Never import from client components.
 - `lib/supabase/server.ts` and `lib/supabase/client.ts` `@supabase/ssr` split for blog reads
 - `app/blog/` public blog reads. No `/admin` route. Publish in the Supabase Table Editor.
@@ -54,31 +52,33 @@ Nav is Services (`#services`), About (`#team`), and Blog, plus a contact CTA. Co
 
 Preserve the hybrid proof model: public products, internal workflows, real client contexts, and AI tools in development. Do not imply unfinished products are finished portfolio items.
 
-`Stats` teaches decide-before-build with named client stories (DMDL, Joy for Books). Status stays maturity-honest (DMDL published; Joy for Books beta). Logos sit inside those stories. They are not a generic trusted-by strip. Do not revive HG Jones Associates or Texas Head Start Association on the site.
+`Work` shows two named stories, each built around a question the software answers: CampusAccess for DMDL (published) and Joy for Books (beta, volunteer work for the nonprofit Arthur's wife founded). Keep those status labels accurate, and keep the demos labeled as sample data. Do not revive HG Jones Associates or Texas Head Start Association on the site.
 
-Services exposes **Workflow Assessment** only. Keep the stable contact service value `ai-jumpstart` as the internal identifier.
+Public offers, as published in `components/Services.tsx`:
 
-Public messaging invariants (see `STRATEGY.md`):
+- **Free conversation.** The default CTA. If a tool the visitor already has can solve the problem, Arthur says so.
+- **Workaround Review, $500.** 90 minutes with the person who does the job, then a written recommendation within three business days: a simpler fix, a tool to buy or configure, or a build worth designing, with a price range if it is. The fee counts toward design if booked within 30 days. Arthur confirms the fit, then sends a Stripe invoice.
+- **Application design, $3,500.** Screen sketches, a plan for how the software will work, and a quote to build it. The client can stop there.
+- **Design to launch, $15,000–$35,000.** Includes the $3,500 design fee.
+- **Ongoing support.** Optional and quoted separately. No public price.
 
-- Public path: **$3,500** Workflow Assessment (seven business days, one consequential workflow, six named decision paths, Implementation Brief).
-- The $97 workshop and the $1,200 alumni Assessment are retired. Do not sell or promote either.
-- Do not publish Sprint, Build, Partner, or retainer prices on `/`.
-- The seven-business-day clock starts after payment and kickoff, with the decision owner, workflow lead, and agreed materials in place.
-- Assessment sells a decision path, not a prototype or production build. The fee is not a deposit on a future build.
-- Custom AI Build is not a public SKU, CTA, or second engagement. Implement capability lives only in Why Arturo: he can map the work, test assumptions, and build if justified, and can recommend the lower-complexity path. No predetermined custom-build pitch.
-- AI is evaluated as a technique under automate/build for the buyer, not pitched as the default answer. AI-first delivery is Arturo's internal method, not the hero promise. Do not lead with "AI consultancy" or the retired visitor name "AI Jumpstart".
-- Audience: small orgs where leaders wear many hats and decision-makers or recommenders are close to the work. Use qualitative time/capacity language only. No guaranteed ROI or savings percentages.
+Messaging rules:
+
+- Ask Arthur before adding or changing a price or credit. Keep software ownership, licensing, and revenue-sharing terms off the site; he agrees those privately with each client.
+- The $97 workshop, the $1,200 alumni Assessment, and the $3,500 Workflow Assessment are retired. $3,500 is now the application design fee.
+- Lead with the everyday question a team can't answer without asking around, not with AI. AI is how Arthur explores ideas, writes code, and tests; he makes the design decisions. Do not lead with "AI consultancy" or the retired names "AI Jumpstart" and "Custom AI Build".
+- Audience: small businesses and nonprofits where decision-makers or recommenders are close to the work. Use qualitative time/capacity language only. No guaranteed ROI or savings percentages.
 
 Why Arturo is a visible solo-founder block, not a multi-person grid.
 
 Tonal boundary:
 
-- Homepage sections can be blunt and kinetic (Framer Motion).
+- Homepage sections can be blunt.
 - Contact should be warmer, practical, and low-friction.
 
 ## Animation
 
-Framer Motion is scoped to section components. Every motion wrapper must respect `prefers-reduced-motion: reduce`. Use `usePrefersReducedMotion()` from `lib/motion.ts`.
+No component currently uses Framer Motion. If you add it, scope it to section components. Every motion wrapper must respect `prefers-reduced-motion: reduce`. Use `usePrefersReducedMotion()` from `lib/motion.ts`.
 
 ## Supabase and contact
 
@@ -87,7 +87,7 @@ Contact writes use a `'use server'` action with the admin client (`SUPABASE_SERV
 Form contract:
 
 - Fields: `name`, `email`, `company`, `service`, `message` (`message` is optional)
-- Visitor-facing service values: `ai-jumpstart`, `not-sure`. Keep `custom-ai-build` accepted in validation for legacy submissions. Do not offer it on the form.
+- Visitor-facing service values: `free-conversation` (default), `workaround-review`. Keep `ai-jumpstart`, `custom-ai-build`, and `not-sure` accepted in validation and the database for legacy submissions. Do not offer them on the form.
 - Honeypot: `website`. Silent redirect to `/success`, no DB row.
 - Rate limit: 5 submissions/IP/hour via Upstash when configured
 - Success: redirect to `/success` with warm confirmation copy

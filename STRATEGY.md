@@ -1,50 +1,52 @@
 ---
 name: Arturo Solo
-last_updated: 2026-09-04
+last_updated: 2026-12-23
 ---
 
 # Arturo Solo Strategy
 
 ## Target problem
 
-Founders and operators already know a multi-source process is eating their time—for example assembling an investor-facing report from Notion, Excel, and form submissions that land in email—but they can't locate the real barriers to fixing it. So hiring a consultant, buying SaaS, or asking ChatGPT usually becomes a waste of time and money.
+Small teams have to ask around to answer everyday questions: Did the work get done? Do we have enough inventory? Can we take on another commitment? The answer is spread across spreadsheets, calendars, forms, and the one person who knows which number to trust. The software they already have leaves that gap for people to fill by hand.
 
 ## Our approach
 
-I run the whole engagement AI-first—AI helps me produce judgment *and* the brief—so the path from pain to decision stays clear and fast. I do not pitch AI as the answer to everything, and I do not produce a report without a decision path grounded in the assessment flow (reconstruct → compare simplify / buy / automate / build → decide before building).
+I start with the last time the problem happened and work with the person who does the job. If a simpler fix or a tool they already have will do, I say so. If custom software makes sense, I design it, price it before they decide to build, test it with their team on messy cases, and launch it. Clients work directly with me from the first conversation through launch.
+
+I use AI to explore ideas, write code, and test my work. I make the design decisions and take responsibility for what I build. I do not pitch AI as the answer to everything.
 
 ## Who it's for
 
-**Primary:** Decision-makers (or people with recommendation-level authority) in small businesses under ~20 people—typically a founder/president/CEO or an operations second-in-command, sometimes with a team manager implementing. They're hiring Arturo Solo to turn a complicated, time-consuming process into a repeatable workflow they can run themselves.
+**Primary:** Decision-makers (or people with recommendation-level authority) in small businesses and nonprofits under ~20 people—typically a founder/president/CEO or an operations second-in-command, sometimes with a team manager implementing. They're hiring Arturo Solo to build software that helps their team answer everyday questions as part of doing the work.
 
-Small-business leaders are forced to wear many hats with disparate responsibilities, so their time is scarce. Efficient, self-operated workflows give them clear ROI: less time lost to multi-source grind, more capacity for the work only they can do.
+Small-business leaders are forced to wear many hats with disparate responsibilities, so their time is scarce. Software that keeps one shared record means less time spent chasing answers and more capacity for the work only they can do.
 
 ## Key metrics
 
-- **Assessment → justified custom build rate** - Share of Workflow Assessments that lead to a separately scoped custom build. Target: 20%. Today: ~1 of 3 active WA-adjacent clients returned for further custom-build work that is actively used. Measured: nowhere systematic yet (manual count). This is “build when earned,” not “upsell every assessment.”
+- **Entry path → design rate** - Share of free conversations and of Workaround Reviews that lead to paid application design. Compare the two paths using the `service` value on each contact lead. Target: not set. Measured: nowhere systematic yet.
 - **Repeat engagement rate** - Share of clients with 2+ paid engagements (new problem, extension, training, or build). Today: ~10%. Measured: nowhere systematic yet.
 - **Referral-sourced opportunities** - Count of live opportunities that came from a client referral. Today: 1 (custom-build discussion). Measured: nowhere systematic yet.
 - **Actively utilized extension work** - Clients who return to extend a solution already in use. Today: 1 clear case. Measured: nowhere systematic yet.
 
 ## Tracks
 
-### Clear decision path every engagement
+### Honest recommendation before a build
 
-Every engagement produces a grounded decision path—not a vague report or a pre-sold build.
+Every conversation and review ends with the simplest fix that works, even when that is not custom software.
 
-_Why it serves the approach:_ Makes barrier-finding tractable and keeps “decide before building” real.
+_Why it serves the approach:_ Clients can trust the recommendation to build when it comes.
 
 ### AI-assisted delivery method
 
-Strengthen the AI-first operating system: notes → judgment → brief → comparison/pros–cons.
+Use AI to explore ideas, write code, and test, so one person can take a project from design to launch.
 
-_Why it serves the approach:_ That's how the whole engagement stays AI-first without pitching AI as the client's default answer.
+_Why it serves the approach:_ Clients keep working directly with the person building the software, without AI being pitched as the answer.
 
-### Client-owned handoff
+### Care after launch
 
-Ship systems that can be handed off—reusable workflows clients operate themselves, not one-off task utilities.
+Look after the software for the client or hand it over to their team, whichever they choose. Agree on new work and its price first.
 
-_Why it serves the approach:_ Matches the job they hire for and supports repeat work, training, and referrals.
+_Why it serves the approach:_ Clients know who is responsible after launch, which supports repeat work and referrals.
 
 ## Not working on
 
@@ -52,8 +54,10 @@ _Why it serves the approach:_ Matches the job they hire for and supports repeat 
 
 ## Marketing
 
-**One-liner:** When a complicated process is eating time and the usual fixes waste money, Arturo Solo reconstructs one workflow and delivers a decision path in seven business days.
+**One-liner:** I build custom software for small businesses and nonprofits so your team can answer everyday questions as part of doing the work.
 
-**Public offer:** Workflow Assessment, $3,500 public, seven business days, one consequential workflow, Implementation Brief. The $97 workshop and its $1,200 alumni Assessment price are retired. Sprint, Build, Partner, and retainer prices stay off the public site. Implementation after a decision is a new conversation.
+**Public offer:** Start with a free conversation, or a $500 Workaround Review for a written recommendation within three business days. The review fee counts toward design if booked within 30 days. Application design is $3,500, and the client can stop there. Design to launch is $15,000–$35,000, including the design fee. Ongoing support is optional and quoted separately. The $97 workshop, its $1,200 alumni price, and the $3,500 Workflow Assessment are retired.
 
-**Key message:** The engagement is AI-first on Arturo's side, judgment and the brief, not “AI as the answer.” Start with the workflow; compare simplify / buy / automate / build / investigate / defer; decide before anyone builds. Best fit: small organizations (<20) where decision-makers or recommenders wear many hats, are close to the work, and need a clear next path.
+**Workaround Review test:** The review is a 60-day test, December 23, 2026 to February 21, 2027, to compare with the free conversation.
+
+**Key message:** You shouldn't have to ask around to know what's going on. Start with the last time it happened, recommend the simplest fix that works, and build when it's justified. The client works directly with the person building it.
