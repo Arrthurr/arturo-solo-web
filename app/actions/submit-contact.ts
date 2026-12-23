@@ -52,7 +52,7 @@ export async function submitContact(
 
   try {
     const supabase = createAdminClient();
-    const { error } = await supabase.from('contact_leads').insert({
+    const { error, status } = await supabase.from('contact_leads').insert({
       name: parsed.data.name,
       email: parsed.data.email,
       company: parsed.data.company,
@@ -61,7 +61,8 @@ export async function submitContact(
     });
 
     if (error) {
-      console.error('Supabase insert error:', error);
+      // error.details can contain the rejected row, including the visitor's contact details.
+      console.error('Supabase insert error:', { code: error.code, status });
       return {
         status: 'server-error',
         message: 'Something went wrong saving your message. Please try again or email start@arturosolo.com directly.',
