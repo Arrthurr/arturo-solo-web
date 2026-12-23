@@ -52,7 +52,6 @@ See `.env.example`. Use separate Supabase projects for Vercel Preview vs Product
 | `/` | Homepage |
 | `/workshop` | Retired. Redirects to `/` |
 | `/workshop/confirmed` | Thank-you page kept for past workshop buyers |
-| `/workshop/alumni-thanks` | Thank-you page kept for past alumni Assessment buyers |
 | `/contact` | Lead form |
 | `/success` | Post-submit confirmation |
 | `/blog` | Published posts, or an empty-state page |
