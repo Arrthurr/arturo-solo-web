@@ -393,6 +393,74 @@
   .split:not(#team) {
     align-items: start;
   }
+  .wrap:has(> .reading) {
+    margin-top: 0;
+  }
+  .wrap > .reading {
+    padding-block: clamp(36px, 5.3cqw, 80px);
+    overflow-wrap: anywhere;
+    line-height: 1.62;
+    .tag:first-child {
+      margin-top: 0;
+    }
+    h2 {
+      font-size: clamp(25px, 2.65cqw, 36px);
+      line-height: 1.12;
+      letter-spacing: -0.045em;
+    }
+    h3 {
+      margin-top: 1.2em;
+      font-size: 1.16em;
+      letter-spacing: -0.025em;
+    }
+    p a {
+      color: var(--blue);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    ul {
+      list-style: disc;
+      padding-left: 1.25em;
+      margin-top: 0.75em;
+      color: #444649;
+    }
+    li::marker {
+      color: var(--blue);
+    }
+    li + li {
+      margin-top: 0.35em;
+    }
+    .legal-copy h2:not(:first-child),
+    .post-body {
+      border-top: var(--rule);
+      margin-top: 32px;
+      padding-top: 32px;
+    }
+    .post-list article {
+      display: block;
+      padding: 28px 0;
+    }
+    .post-list article:first-child {
+      padding-top: 0;
+    }
+    .post-list a:hover {
+      text-decoration: none;
+    }
+    .post-list span {
+      color: var(--blue);
+    }
+    &.post {
+      display: block;
+      max-width: 68ch;
+      margin-inline: auto;
+    }
+  }
+  @container (width > 685px) {
+    .document-title {
+      position: sticky;
+      top: 40px;
+    }
+  }
   .steps > div {
     padding: 22px 0;
     border-bottom: var(--rule);

@@ -43,35 +43,26 @@ export default async function BlogPostPage({ params }: Props) {
   }
 
   return (
-    <div className="min-h-screen">
+    <div className="studio">
       <Header />
 
-      <main className="pt-32">
-        <article className="section-padding">
-          <div className="container mx-auto max-w-3xl">
-            <header className="mb-12">
-              {post.published_at && (
-                <time
-                  dateTime={post.published_at}
-                  className="text-sm text-gray-500 block mb-4"
-                >
-                  {new Date(post.published_at).toLocaleDateString('en-US', {
-                    year: 'numeric',
-                    month: 'long',
-                    day: 'numeric',
-                  })}
-                </time>
-              )}
-              <h1 className="text-5xl font-bold">{post.title}</h1>
-              {post.excerpt && (
-                <p className="text-xl text-gray-600 mt-6 font-display">{post.excerpt}</p>
-              )}
-            </header>
-
-            <div className="prose prose-lg max-w-none whitespace-pre-wrap font-display">
-              {post.body}
-            </div>
+      <main className="wrap">
+        <article className="reading post">
+          <div>
+            {post.published_at && (
+              <time dateTime={post.published_at} className="tag block">
+                {new Date(post.published_at).toLocaleDateString('en-US', {
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric',
+                })}
+              </time>
+            )}
+            <h1>{post.title}</h1>
+            {post.excerpt && <p className="text-xl">{post.excerpt}</p>}
           </div>
+
+          <div className="post-body whitespace-pre-wrap">{post.body}</div>
         </article>
       </main>
 
