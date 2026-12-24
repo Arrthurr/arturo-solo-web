@@ -23,7 +23,7 @@ Do not spam production. One clearly labeled smoke lead per session is enough.
    - Name: `Cursor Smoke Test`
    - Email: `smoke+YYYY-MM-DD@arturosolo.com` (or another address you control)
    - Company: `Arturo Solo Smoke`
-   - Service: Workflow Assessment (`ai-jumpstart`)
+   - Service: Free conversation (`free-conversation`)
    - Message: starts with `SMOKE TEST YYYY-MM-DD`
 4. Expect redirect to `/success` with warm confirmation copy.
 5. In **prod** Supabase → Table Editor → `contact_leads`, confirm the row (name, service, message).

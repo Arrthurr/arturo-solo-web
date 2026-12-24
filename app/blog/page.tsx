@@ -8,7 +8,7 @@ import { createClient } from '@/lib/supabase/server';
 export const metadata: Metadata = {
   title: 'Blog',
   description:
-    'Notes on workflow assessment, decision paths, practical automation, AI feasibility, and client-owned implementation for small organizations where leaders wear many hats.',
+    'Notes on building custom software for small businesses and nonprofits, so teams can answer everyday questions as part of doing the work.',
 };
 
 export default async function BlogPage() {
