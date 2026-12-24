@@ -20,61 +20,54 @@ export default async function BlogPage() {
     .order('published_at', { ascending: false });
 
   return (
-    <div className="min-h-screen">
+    <div className="studio">
       <Header />
 
-      <main className="pt-32">
-        <section className="section-padding">
-          <div className="container mx-auto max-w-6xl">
-            <h1 className="heading-lg mb-8">Notes from the work</h1>
+      <main className="wrap">
+        <div className="split reading">
+          <h1 className="document-title">Notes from the work</h1>
 
-            {!posts?.length ? (
-              <div className="border-t border-gray-200 pt-12 max-w-2xl">
-                <p className="text-xl text-gray-600 mb-4 font-display">
-                  Posts coming soon.
-                </p>
-                <p className="text-gray-500 font-display">
-                  I&apos;m writing about how to map operational work, find the real barriers, compare simpler process, software, automation, AI, and custom builds, and leave teams able to run what ships—testing what matters before scaling it. Check back soon—or{' '}
-                  <Link href="/contact" className="text-black underline hover:no-underline">
-                    start a conversation
-                  </Link>{' '}
-                  if you have a bottleneck now.
-                </p>
-              </div>
-            ) : (
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-12">
-                {posts.map((post) => (
-                  <article key={post.slug} className="group border-t border-gray-200 pt-8">
-                    <Link href={`/blog/${post.slug}`} className="block space-y-4">
-                      {post.published_at && (
-                        <time
-                          dateTime={post.published_at}
-                          className="text-sm text-gray-500"
-                        >
-                          {new Date(post.published_at).toLocaleDateString('en-US', {
+          {!posts?.length ? (
+            <div>
+              <p className="tag">Posts coming soon.</p>
+              <p>
+                I&apos;m writing about how to map operational work, find the
+                real barriers, compare simpler process, software, automation,
+                AI, and custom builds, and leave teams able to run what
+                ships—testing what matters before scaling it. Check back soon—or{' '}
+                <Link href="/contact">start a conversation</Link> if you have a
+                bottleneck now.
+              </p>
+            </div>
+          ) : (
+            <div className="post-list">
+              {posts.map((post) => (
+                <article key={post.slug}>
+                  <Link href={`/blog/${post.slug}`} className="block">
+                    {post.published_at && (
+                      <time dateTime={post.published_at} className="tag block">
+                        {new Date(post.published_at).toLocaleDateString(
+                          'en-US',
+                          {
                             year: 'numeric',
                             month: 'long',
                             day: 'numeric',
-                          })}
-                        </time>
-                      )}
-                      <h2 className="text-2xl font-bold group-hover:text-gray-600 transition-colors">
-                        {post.title}
-                      </h2>
-                      {post.excerpt && (
-                        <p className="text-gray-600">{post.excerpt}</p>
-                      )}
-                      <span className="inline-flex items-center gap-2 text-black font-medium">
-                        Read more
-                        <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                      </span>
-                    </Link>
-                  </article>
-                ))}
-              </div>
-            )}
-          </div>
-        </section>
+                          },
+                        )}
+                      </time>
+                    )}
+                    <h2>{post.title}</h2>
+                    {post.excerpt && <p>{post.excerpt}</p>}
+                    <span className="inline-flex items-center gap-2 mt-4 font-semibold text-base">
+                      Read more
+                      <ArrowRight className="h-4 w-4" />
+                    </span>
+                  </Link>
+                </article>
+              ))}
+            </div>
+          )}
+        </div>
       </main>
 
       <Footer />
