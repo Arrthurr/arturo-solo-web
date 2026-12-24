@@ -27,7 +27,7 @@ export default function TermsOfServicePage() {
 
               <h2>2. Services described</h2>
               <p>
-                This website describes the custom software services offered by Arturo Solo LLC, including free conversations, Workaround Reviews, application design, software development, and ongoing support. Content on this site is informational and does not constitute a binding offer until a separate written agreement is signed.
+                This website describes the custom software services offered by Arturo Solo LLC, including free conversations, Workaround Reviews, application design, software development, and ongoing support. Content on this site is informational and is not a binding offer. A Workaround Review or application design is booked when we confirm it is a good fit and you pay the invoice. Software development and ongoing support begin only after we both sign a separate written agreement.
               </p>
 
               <h2>3. Contact submissions</h2>
@@ -42,7 +42,7 @@ export default function TermsOfServicePage() {
 
               <h2>5. Disclaimer</h2>
               <p>
-                Information on this site is provided &ldquo;as is&rdquo; without warranties of any kind. We do not guarantee specific business outcomes from AI implementations described on this site.
+                Information on this site is provided &ldquo;as is&rdquo; without warranties of any kind. We do not guarantee specific business outcomes from the services or software described on this site.
               </p>
 
               <h2>6. Limitation of liability</h2>

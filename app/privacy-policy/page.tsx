@@ -78,7 +78,7 @@ export default function PrivacyPolicyPage() {
               <h2>5. How we use your information</h2>
               <ul className="list-disc pl-6 mb-6 text-gray-600 font-display">
                 <li>Respond to your inquiry personally</li>
-                <li>Scope potential AI build engagements</li>
+                <li>Discuss and scope potential projects with you</li>
                 <li>Send operator notification emails when you submit the website contact form</li>
                 <li>Provide, maintain, secure, and improve apps and products we publish</li>
                 <li>Comply with legal obligations and enforce our terms</li>
@@ -110,6 +110,10 @@ export default function PrivacyPolicyPage() {
                 <li><strong>Resend</strong> — operator email notifications (no marketing lists)</li>
                 <li><strong>Upstash</strong> — rate limiting (IP-based, no PII stored beyond rate-limit counters)</li>
               </ul>
+              <p>
+                If you book paid work, we use <strong>Stripe</strong> to send invoices and process payments. Stripe receives your name, email
+                address, and payment details.
+              </p>
               <p>
                 When we share user data with a third party (including analytics tools, advertising networks, SDKs, hosting providers, or related
                 entities), we share only with parties that provide the same or equal protection of user data as stated in this policy.
