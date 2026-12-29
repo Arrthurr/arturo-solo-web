@@ -32,3 +32,6 @@ dist-ssr
 playwright-report/
 test-results/
 coverage/
+
+# Amp orb portals
+.amp/portals/*

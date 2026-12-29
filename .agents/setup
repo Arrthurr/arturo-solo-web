@@ -4,7 +4,11 @@ set -euo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$repo_root"
 
-echo "Checking Node.js runtime..."
+log_step() {
+  printf '[setup +%ds] %s\n' "$SECONDS" "$1"
+}
+
+log_step "Checking Node.js runtime..."
 if ! command -v node >/dev/null 2>&1 || ! command -v npm >/dev/null 2>&1; then
   echo "Node.js and npm are required in the orb base image." >&2
   exit 1
@@ -12,19 +16,28 @@ fi
 
 node_major="$(node -p 'process.versions.node.split(".")[0]')"
 if (( node_major < 22 )); then
-  echo "Installing Node.js 22 (locked dependencies require it)..."
+  log_step "Installing Node.js 22 (locked dependencies require it)..."
   sudo npm install --global n
   sudo n 22
   hash -r
 fi
 
-echo "Using $(node --version)."
+node_version="$(node --version)"
+log_step "Using ${node_version}."
 
-echo "Installing npm dependencies from package-lock.json..."
-npm ci
+lock_fingerprint="$(sha256sum package-lock.json | awk '{print $1}')-${node_version}"
+fingerprint_file="node_modules/.orb-setup-fingerprint"
+
+if [[ -d node_modules && -f "$fingerprint_file" ]] && [[ "$(cat "$fingerprint_file")" == "$lock_fingerprint" ]]; then
+  log_step "node_modules matches package-lock.json; skipping npm ci."
+else
+  log_step "Installing npm dependencies from package-lock.json..."
+  npm ci --prefer-offline --no-audit --no-fund
+  printf '%s\n' "$lock_fingerprint" > "$fingerprint_file"
+fi
 
 if [[ ! -f .env.local ]]; then
-  echo "Creating .env.local with non-secret development placeholders..."
+  log_step "Creating .env.local with non-secret development placeholders..."
   cat > .env.local <<'EOF'
 NEXT_PUBLIC_SUPABASE_URL=https://placeholder.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=placeholder-anon-key
@@ -35,10 +48,39 @@ UPSTASH_REDIS_REST_URL=
 UPSTASH_REDIS_REST_TOKEN=
 EOF
 else
-  echo "Keeping existing .env.local."
+  log_step "Keeping existing .env.local."
 fi
 
-echo "Installing Chromium and its system dependencies for Playwright..."
-npx playwright install --with-deps chromium
+pw_rev="$(node -p "require('./node_modules/playwright-core/browsers.json').browsers.find(b => b.name === 'chromium-headless-shell').revision")"
+pw_cache="${PLAYWRIGHT_BROWSERS_PATH:-$HOME/.cache/ms-playwright}"
+pw_dir="${pw_cache}/chromium_headless_shell-${pw_rev}"
 
-echo "Orb setup complete."
+if [[ -f "${pw_dir}/INSTALLATION_COMPLETE" ]]; then
+  log_step "Playwright chromium-headless-shell v${pw_rev} already installed; skipping download."
+else
+  log_step "Installing Playwright chromium-headless-shell v${pw_rev}..."
+  npx playwright install --only-shell chromium
+fi
+
+shell_bin=""
+for candidate in "${pw_dir}"/chrome-headless-shell-*/chrome-headless-shell; do
+  if [[ -x "$candidate" ]]; then
+    shell_bin="$candidate"
+    break
+  fi
+done
+
+if [[ -z "$shell_bin" ]]; then
+  echo "Expected Playwright headless shell binary under ${pw_dir}." >&2
+  exit 1
+fi
+
+ldd_output="$(ldd "$shell_bin")"
+if grep -q 'not found' <<<"$ldd_output"; then
+  log_step "Installing missing Playwright system libraries..."
+  npx playwright install-deps chromium-headless-shell
+else
+  log_step "Playwright system libraries already present; skipping apt-get."
+fi
+
+log_step "Orb setup complete."

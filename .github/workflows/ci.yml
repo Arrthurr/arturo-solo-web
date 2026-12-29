@@ -6,6 +6,10 @@ on:
   pull_request:
     branches: [main]
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
 jobs:
   quality:
     runs-on: ubuntu-latest
@@ -17,7 +21,7 @@ jobs:
           node-version: '24'
           cache: npm
 
-      - run: npm ci
+      - run: npm ci --no-audit --no-fund
 
       - run: npm run lint
 
@@ -30,7 +34,50 @@ jobs:
           NEXT_PUBLIC_SUPABASE_URL: https://placeholder.supabase.co
           NEXT_PUBLIC_SUPABASE_ANON_KEY: placeholder-anon-key
 
-      - run: npx playwright install --with-deps chromium
+      - name: Read Playwright headless shell revision
+        id: playwright-rev
+        run: echo "rev=$(node -p "require('./node_modules/playwright-core/browsers.json').browsers.find(b => b.name === 'chromium-headless-shell').revision")" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Playwright headless shell
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-shell-${{ runner.os }}-${{ steps.playwright-rev.outputs.rev }}
+
+      - name: Install Playwright headless shell
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --only-shell chromium
+
+      - name: Ensure Playwright system libraries
+        env:
+          PW_REV: ${{ steps.playwright-rev.outputs.rev }}
+        run: |
+          pw_dir="$HOME/.cache/ms-playwright/chromium_headless_shell-${PW_REV}"
+          shell_bin=""
+          for candidate in "${pw_dir}"/chrome-headless-shell-*/chrome-headless-shell; do
+            if [[ -x "$candidate" ]]; then
+              shell_bin="$candidate"
+              break
+            fi
+          done
+          if [[ -z "$shell_bin" ]]; then
+            npx playwright install --only-shell chromium
+            for candidate in "${pw_dir}"/chrome-headless-shell-*/chrome-headless-shell; do
+              if [[ -x "$candidate" ]]; then
+                shell_bin="$candidate"
+                break
+              fi
+            done
+          fi
+          if [[ -z "$shell_bin" ]]; then
+            echo "Expected Playwright headless shell binary under ${pw_dir}." >&2
+            exit 1
+          fi
+          ldd_output="$(ldd "$shell_bin")"
+          if grep -q 'not found' <<<"$ldd_output"; then
+            npx playwright install-deps chromium-headless-shell
+          fi
 
       - run: npm run test:e2e
         env:
