@@ -48,7 +48,7 @@ export default function ContactForm({
         {visitorServices.map((service) => (
           <label
             key={service}
-            className="flex items-center gap-3 cursor-pointer rounded-lg border border-gray-300 p-3 text-base font-semibold has-[:checked]:border-[#244bea] has-[:checked]:bg-[#e4eaff]"
+            className="contact-option flex items-center gap-3 cursor-pointer rounded-lg border p-3 text-base font-semibold"
           >
             <input
               type="radio"
@@ -56,16 +56,20 @@ export default function ContactForm({
               value={service}
               required
               defaultChecked={service === initialService}
-              className="size-4 accent-[#244bea]"
+              className="size-4 accent-[var(--blue)]"
             />
             {serviceLabels[service]}
           </label>
         ))}
-        <div className="text-sm text-gray-700">
+        <div className="contact-note text-sm">
           For a review, I’ll confirm it’s a good fit before I send a Stripe
           invoice. Payment confirms your booking. Sending this form is free.
         </div>
-        {state.errors?.service && <p role="alert">{state.errors.service}</p>}
+        {state.errors?.service && (
+          <p className="contact-error text-sm" role="alert">
+            {state.errors.service}
+          </p>
+        )}
       </fieldset>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -117,13 +121,13 @@ export default function ContactForm({
       <SubmitButton />
 
       {state.status === 'validation-error' && !state.errors && (
-        <p className="text-red-600 text-center text-sm" role="alert">
+        <p className="contact-error text-center text-sm" role="alert">
           Please fix the errors above and try again.
         </p>
       )}
 
       {state.status === 'server-error' && state.message && (
-        <p className="text-red-600 text-center text-sm" role="alert">
+        <p className="contact-error text-center text-sm" role="alert">
           {state.message}
         </p>
       )}
@@ -146,13 +150,13 @@ function Field({
     <div>
       <label
         htmlFor={id}
-        className="block text-sm font-medium text-gray-700 mb-2"
+        className="contact-label block text-sm font-medium mb-2"
       >
         {label}
       </label>
       {children}
       {error && (
-        <p className="mt-1 text-sm text-red-600" role="alert">
+        <p className="contact-error mt-1 text-sm" role="alert">
           {error}
         </p>
       )}
@@ -162,7 +166,9 @@ function Field({
 
 function inputClass(hasError?: string) {
   return [
-    'w-full px-4 py-3 rounded-lg border focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-colors',
-    hasError ? 'border-red-400' : 'border-gray-200',
-  ].join(' ');
+    'contact-input w-full px-4 py-3 rounded-lg border focus:outline-none focus:ring-2 focus:ring-[var(--blue)] focus:border-transparent transition-colors',
+    hasError ? 'contact-input-error' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
 }

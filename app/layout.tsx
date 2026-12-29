@@ -1,10 +1,18 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import ScrollToTop from '@/components/ScrollToTop';
+import { THEME_INIT_SCRIPT } from '@/lib/theme-script';
 import './globals.css';
 import './studio.css';
 
 const title = 'Arturo Solo | Custom business software';
 const description = 'I’m Arthur. I build custom software for small businesses and nonprofits so your team can answer everyday questions as part of doing the work.';
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#faf9f5' },
+    { media: '(prefers-color-scheme: dark)', color: '#121417' },
+  ],
+};
 
 export const metadata: Metadata = {
   title: {
@@ -45,8 +53,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth">
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <link
           href="https://api.fontshare.com/v2/css?f[]=clash-display@700,400,500,600&display=swap"
           rel="stylesheet"

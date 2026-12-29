@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useState, useRef } from 'react';
+import ThemeToggle from './ThemeToggle';
 
 const links = (
   <>
@@ -30,9 +31,12 @@ export default function Header() {
             Arturo Solo
           </Link>
           <nav aria-label="Main navigation">{links}</nav>
-          <Link className="get-in-touch" href="/contact">
-            Get in touch<span aria-hidden="true">　↗</span>
-          </Link>
+          <div className="header-actions">
+            <ThemeToggle />
+            <Link className="get-in-touch" href="/contact">
+              Get in touch<span aria-hidden="true">　↗</span>
+            </Link>
+          </div>
           <button
             className="menu"
             ref={toggle}

@@ -29,7 +29,7 @@ export default async function BlogTeaser() {
       <div className="container mx-auto max-w-6xl">
         <div className="flex items-end justify-between mb-12">
           <h2 className="heading-lg">Notes from the work</h2>
-          <Link href="/blog" className="text-sm font-medium hover:text-gray-600 transition-colors">
+          <Link href="/blog" className="text-sm font-medium transition-colors">
             View all posts <ArrowRight className="inline h-4 w-4 ml-1" />
           </Link>
         </div>
@@ -38,13 +38,13 @@ export default async function BlogTeaser() {
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}
-              className="group border-t border-gray-200 pt-6"
+              className="group border-t border-[var(--rule-color)] pt-6"
             >
-              <h3 className="text-xl font-bold mb-3 group-hover:text-gray-600 transition-colors">
+              <h3 className="text-xl font-bold mb-3 group-hover:text-[var(--blue)] transition-colors">
                 {post.title}
               </h3>
               {post.excerpt && (
-                <p className="text-gray-600 text-sm line-clamp-3">{post.excerpt}</p>
+                <p className="text-sm line-clamp-3">{post.excerpt}</p>
               )}
             </Link>
           ))}

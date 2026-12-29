@@ -43,13 +43,13 @@ export function VisitDemo() {
             preserveAspectRatio="xMidYMid slice"
             aria-hidden="true"
           >
-            <rect width="180" height="140" fill="#dce5fa" />
+            <rect width="180" height="140" fill="var(--map-land)" />
             <path
-              fill="#a9dbc1"
+              fill="var(--map-park)"
               d="M0 0H60L90 44 0 100ZM150 97L180 80V140H165Z"
             />
             <path
-              stroke="white"
+              stroke="var(--map-road)"
               fill="none"
               strokeWidth="6"
               d="M0 25L170 140M32 0L180 99M0 125L180 4M10 0L90 140M110 0L180 128M0 72L126 0M62 140L180 57"
@@ -58,19 +58,26 @@ export function VisitDemo() {
               cx="90"
               cy="70"
               r="42"
-              fill="#244bea24"
-              stroke="#244bea"
+              fill="var(--map-radius-fill)"
+              stroke="var(--blue)"
               strokeDasharray="3 4"
             />
             <circle
               cx="90"
               cy="70"
               r="10"
-              fill="#244bea"
-              stroke="white"
+              fill="var(--blue)"
+              stroke="var(--card-bg)"
               strokeWidth="4"
             />
-            <rect x="60" y="5" width="60" height="12" rx="6" />
+            <rect
+              x="60"
+              y="5"
+              width="60"
+              height="12"
+              rx="6"
+              fill="var(--map-notch)"
+            />
           </svg>
           <div className="pad">
             <b>Oak School</b>Music program

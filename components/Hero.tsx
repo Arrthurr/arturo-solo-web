@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import Image from 'next/image';
+import SharedRecordArt from './SharedRecordArt';
 export default function Hero() {
   return (
     <section className="hero">
@@ -25,14 +25,7 @@ export default function Hero() {
         </div>
       </div>
       <figure className="visual">
-        <Image
-          className="art"
-          src="/shared-record.svg"
-          width={540}
-          height={480}
-          loading="eager"
-          alt="A spreadsheet, calendar and request form connected to one application"
-        />
+        <SharedRecordArt />
         <figcaption>Separate tools, one shared record</figcaption>
       </figure>
     </section>
