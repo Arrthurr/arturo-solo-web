@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { act, cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import ThemeToggle from '@/components/ThemeToggle';
 import { THEME_STORAGE_KEY } from '@/lib/theme-script';
@@ -34,9 +34,11 @@ function mockMatchMedia(prefersDark: boolean) {
   return {
     setPrefersDark(next: boolean) {
       matches = next;
-      listeners.forEach((listener) =>
-        listener({ matches: next } as MediaQueryListEvent),
-      );
+      act(() => {
+        listeners.forEach((listener) =>
+          listener({ matches: next } as MediaQueryListEvent),
+        );
+      });
     },
   };
 }
@@ -44,6 +46,7 @@ function mockMatchMedia(prefersDark: boolean) {
 describe('ThemeToggle', () => {
   beforeEach(() => {
     delete document.documentElement.dataset.theme;
+    delete document.documentElement.dataset.themePreference;
     document.documentElement.style.colorScheme = '';
     const store = new Map<string, string>();
     Object.defineProperty(window, 'localStorage', {
@@ -68,44 +71,61 @@ describe('ThemeToggle', () => {
     cleanup();
   });
 
-  it('toggles between light and dark mode and persists the selection', async () => {
+  it('defaults to System and lets visitors choose Dark, Light, or System', async () => {
+    const media = mockMatchMedia(true);
+    const user = userEvent.setup();
+    render(<ThemeToggle />);
+
+    const trigger = screen.getByRole('button', { name: 'Color theme: System' });
+    expect(trigger).toHaveAttribute('aria-expanded', 'false');
+
+    await user.click(trigger);
+    expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    expect(
+      screen.getByRole('menuitemradio', { name: 'System' }),
+    ).toHaveAttribute('aria-checked', 'true');
+
+    await user.click(screen.getByRole('menuitemradio', { name: 'Light' }));
+    expect(document.documentElement.dataset.theme).toBe('light');
+    expect(document.documentElement.dataset.themePreference).toBe('light');
+    expect(document.documentElement.style.colorScheme).toBe('light');
+    expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe('light');
+    expect(trigger).toHaveAttribute('aria-label', 'Color theme: Light');
+    expect(trigger).toHaveAttribute('aria-expanded', 'false');
+
+    // OS changes should not override an explicit Light choice.
+    media.setPrefersDark(false);
+    media.setPrefersDark(true);
+    expect(document.documentElement.dataset.theme).toBe('light');
+
+    // Switching back to System clears storage and follows OS dark preference.
+    await user.click(trigger);
+    await user.click(screen.getByRole('menuitemradio', { name: 'System' }));
+    expect(document.documentElement.dataset.theme).toBe('dark');
+    expect(document.documentElement.dataset.themePreference).toBe('system');
+    expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBeNull();
+    expect(trigger).toHaveAttribute('aria-label', 'Color theme: System');
+
+    // Live OS changes now update the active theme automatically.
+    media.setPrefersDark(false);
+    expect(document.documentElement.dataset.theme).toBe('light');
+  });
+
+  it('honors saved dark preference on load and closes on Escape', async () => {
+    window.localStorage.setItem(THEME_STORAGE_KEY, 'dark');
     mockMatchMedia(false);
     const user = userEvent.setup();
     render(<ThemeToggle />);
 
-    const button = screen.getByRole('button', { name: 'Switch to dark mode' });
-    expect(button).toHaveAttribute('aria-pressed', 'false');
+    const trigger = screen.getByRole('button', { name: 'Color theme: Dark' });
+    await user.click(trigger);
+    expect(screen.getByRole('menuitemradio', { name: 'Dark' })).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
 
-    await user.click(button);
-
-    expect(document.documentElement.dataset.theme).toBe('dark');
-    expect(document.documentElement.style.colorScheme).toBe('dark');
-    expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe('dark');
-    expect(button).toHaveAttribute('aria-label', 'Switch to light mode');
-    expect(button).toHaveAttribute('aria-pressed', 'true');
-
-    await user.click(button);
-
-    expect(document.documentElement.dataset.theme).toBe('light');
-    expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe('light');
-    expect(button).toHaveAttribute('aria-label', 'Switch to dark mode');
-    expect(button).toHaveAttribute('aria-pressed', 'false');
-  });
-
-  it('defaults to OS dark preference when no preference is saved', () => {
-    mockMatchMedia(true);
-    render(<ThemeToggle />);
-
-    const button = screen.getByRole('button', { name: 'Switch to light mode' });
-    expect(button).toHaveAttribute('aria-pressed', 'true');
-  });
-
-  it('honors saved light preference even when OS prefers dark', () => {
-    window.localStorage.setItem(THEME_STORAGE_KEY, 'light');
-    mockMatchMedia(true);
-    render(<ThemeToggle />);
-
-    const button = screen.getByRole('button', { name: 'Switch to dark mode' });
-    expect(button).toHaveAttribute('aria-pressed', 'false');
+    await user.keyboard('{Escape}');
+    expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    expect(trigger).toHaveFocus();
   });
 });
